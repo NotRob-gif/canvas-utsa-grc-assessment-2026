@@ -1,7 +1,6 @@
 # 2026 Higher-Ed GRC Case Study: Instructure Canvas Breach and UTSA Perimeter Containment
 
 Author: Jacob Borton
-Location: San Antonio, TX
 Frameworks: NIST CSF 2.0, FERPA, TX-RAMP, 1 TAC Ch. 202, Texas HB 150 (Texas Cyber Command), UTS 165, HECVAT
 
 This repository is an independent Governance, Risk, and Compliance (GRC) case study examining two separate cybersecurity events that disrupted higher education in 2026: the ShinyHunters breach of Instructure Canvas (April through September 2026) and the campus network containment event at the University of Texas at San Antonio (August 2026).
