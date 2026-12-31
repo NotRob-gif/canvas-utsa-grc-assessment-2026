@@ -2,7 +2,7 @@
 
 Author: Jacob Borton
 Date: December 2026
-Version: 1.2 (Sections 1-6)
+Version: 1.3 (Sections 1-7)
 Scope: Instructure Canvas SaaS Breach (April-September 2026) and UTSA Network-Edge Containment Event (August 2026)
 Frameworks: NIST CSF 2.0, MITRE ATT&CK, FERPA, TX-RAMP, 1 TAC Ch. 202, Texas HB 150 (Texas Cyber Command), Texas Bus. & Com. Code Ch. 521, UTS 165, HECVAT
 
@@ -14,6 +14,7 @@ Frameworks: NIST CSF 2.0, MITRE ATT&CK, FERPA, TX-RAMP, 1 TAC Ch. 202, Texas HB 
 4. [Threat Attribution, MITRE ATT&CK, and Secondary Risk](#4-threat-attribution-mitre-attck-and-secondary-risk)
 5. [NIST CSF 2.0 Control Gaps and Shared Responsibility](#5-nist-csf-20-control-gaps-and-shared-responsibility)
 6. [Regulatory, Policy, and Contractual Compliance](#6-regulatory-policy-and-contractual-compliance)
+7. [Risk Register and Remediation Roadmap](#7-risk-register-and-remediation-roadmap)
 
 ---
 
@@ -321,3 +322,90 @@ Third, vendor breach costs were not shared evenly across the 8,000+ Canvas schoo
 | FERPA & Dept. of Ed (FSA) | Education record controls; May 12 FSA anti-ransom inquiry | No federal FERPA breach deadline; FSA scrutiny of Instructure's ransom deal cited FBI opposition. |
 | Litigation & DOJ Indictment | In re Instructure (Nov 23 MTD), Vallera (July 12), DOJ (Dec 21) | Abrupt Free-for-Teacher shutdown created educator liability; criminal charges do not reduce civil costs. |
 | Cyber Insurance & Contracts | Carrier notice triggers, privilege, cost shifting | Uneven credit monitoring (e.g., 24-month NYC Public Schools deal) left smaller schools eating costs. |
+
+---
+
+## 7. Risk Register and Remediation Roadmap
+
+Pulling the technical, operational, and legal findings from Sections 1 through 6 together only helps if they turn into ranked risks with real owners and deadlines. This section scores the ten primary risks exposed by both 2026 events and lays out a phased remediation plan.
+
+The full scored register and a machine-readable CSV file are published in [exhibits/risk-register.md](../exhibits/risk-register.md) and [exhibits/risk-register.csv](../exhibits/risk-register.csv).
+
+### 7.1 Risk Scoring Method
+
+Each risk is scored on a standard 5x5 qualitative scale (Likelihood 1-5 multiplied by Impact 1-5, giving an inherent score from 1 to 25):
+
+- Critical (20 to 25): Immediate executive attention required; high chance of multi-tenant compromise, account takeover, or campuswide outage.
+- High (12 to 19): Major operational, legal, or financial exposure requiring funded controls within 90 to 180 days.
+- Moderate (6 to 11): Manageable exposure that still needs ongoing monitoring, contract enforcement, or periodic testing.
+- Low (1 to 5): Routine hygiene maintained through standard operations.
+
+Residual risk scores reflect realistic control reduction rather than best-case assumptions. Third-party software bugs and active internet scanning cannot be driven to zero by a single university, so even well-controlled vendor and identity risks stay in the Moderate band (6 to 8) instead of dropping artificially to 1 or 2.
+
+### 7.2 Executive Risk Register Summary
+
+| Risk ID | Risk Summary | Incident Track | Inherent (LxI) | Residual (LxI) | Control Owner | Target Window |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| RISK-01 | Multi-tenant SaaS trust-boundary failure and over-privileged vendor support access | Canvas | 20 - Critical (4x5) | 8 - Moderate (2x4) | CISO / Procurement | 91-180 Days |
+| RISK-02 | Slow vendor forensics, opaque disclosures, and missed portal contact cutoffs | Canvas | 16 - High (4x4) | 6 - Moderate (2x3) | CISO / Legal | 0-30 / 91-180 Days |
+| RISK-03 | Unstructured health, disability, and SPI records sitting inside LMS inbox messages | Canvas | 16 - High (4x4) | 6 - Moderate (2x3) | Privacy / Academic Affairs | 31-90 Days |
+| RISK-04 | Dormant university data kept by SaaS vendors after pilots or contract end | Canvas | 12 - High (4x3) | 4 - Low (2x2) | Procurement / Vendor Mgmt | 91-180 Days |
+| RISK-05 | Post-breach phishing, IT help-desk vishing, rogue MFA enrollment, and alert wiping | Canvas / Secondary | 25 - Critical (5x5) | 8 - Moderate (2x4) | IAM Team / SOC | 0-30 / 91-180 Days |
+| RISK-06 | Exploitation of internet-facing higher-ed enterprise apps (PeopleSoft / Banner) | Sector / UTSA | 20 - Critical (4x5) | 8 - Moderate (2x4) | Enterprise Apps / SOC | 0-30 / 31-90 Days |
+| RISK-07 | Lateral movement across campus networks from unmanaged student BYOD devices | UTSA | 16 - High (4x4) | 6 - Moderate (2x3) | Network Eng / InfoSec | 91-180 Days |
+| RISK-08 | Help-desk queues and double-reset rework during emergency passphrase resets | UTSA | 16 - High (4x4) | 4 - Low (2x2) | IAM Team / Tech Cafe | 31-90 Days |
+| RISK-09 | Multi-day campus outage, coupled comms loss, and operational RPO ticket loss | Canvas & UTSA | 15 - High (3x5) | 6 - Moderate (2x3) | Infrastructure & DR / BC | 31-90 / 180+ Days |
+| RISK-10 | Uncapped breach costs, privilege loss, abrupt vendor deprecation, and state comms clashes | Canvas & UTSA | 16 - High (4x4) | 6 - Moderate (2x3) | Legal / Risk Mgmt | 0-30 / 91-180 Days |
+
+### 7.3 Prioritized Remediation Roadmap
+
+Trying to fix everything at once usually stalls in committee. Breaking the work into four windows puts fast, low-cost risk reduction first while procurement and architecture changes move through normal university cycles.
+
+#### Phase 1: Immediate Quick Wins (0 to 30 Days)
+
+Start with fixes that need zero new budget and close the most obvious operational holes exposed in 2026:
+
+1. Register two named security contacts in every Tier-1 SaaS vendor portal (Canvas, SIS, ERP, email, and publishers) so critical portal deadlines like Instructure's July 8 and July 22 cutoffs never land in an unmonitored shared inbox (RISK-02).
+2. Run baseline threat hunts across Canvas and PeopleSoft. Check Canvas Admin > Settings > Branding against a known-good baseline and audit PeopleSoft/WebLogic servers for PSEMHUB.war webshells, unexpected config file reads, and MeshCentral artifacts (RISK-06).
+3. Send Identity Provider (IdP) MFA-enrollment logs straight into SIEM alerts rather than relying on user notification emails, neutralizing mailbox-wiping tools like ToogleBox Email Recall (RISK-05).
+4. Lock in the Day-1 legal and comms checklist. Align public-statement templates with Texas Cyber Command so spokespeople separate "security incident" from "statutory data breach," and establish a standing protocol for General Counsel to retain outside breach counsel (preserving attorney-client privilege over forensics) and notify cyber insurers immediately (RISK-10).
+
+#### Phase 2: Operational Hardening (31 to 90 Days)
+
+Use the next two months to fix the recovery bottlenecks and privacy exposure seen during both incidents:
+
+1. Require annual verification of secondary recovery contact info for students, faculty, and staff before semester registration or HR portal milestones so emergency resets do not flood the Tech Cafe help desk (RISK-08).
+2. Write and load-test a wave-based passphrase reset playbook grouped cleanly by cohort, ensuring early self-service resetters are not forced to reset a second time under a revised workflow (RISK-08).
+3. Tighten immutable backup RPOs (4 to 24 hours) for routine operational portals like the Facilities Work Request Portal and course waitlist queues so a clean security rollback does not permanently drop five days of live transactions (RISK-09).
+4. Stand up an out-of-band crisis notification channel independent of campus Microsoft Outlook and campus VOIP phones, ensuring leadership can keep its strong daily update cadence even during a full core shutdown (RISK-09).
+5. Publish clear LMS data-handling guidance telling instructors and students not to send health records, disability documentation, or statutory SPI through Canvas inbox threads, routing sensitive cases to dedicated accommodation or HR portals instead (RISK-03).
+
+#### Phase 3: Architectural and Contractual Reform (91 to 180 Days)
+
+This phase tackles the heavier technical and legal roots of the 2026 events:
+
+1. Deploy phishing-resistant FIDO2/WebAuthn passkey MFA on myUTSA SSO, starting with IT administrators, PeopleSoft/HR users, and faculty before expanding campuswide, paired with strict callback verification for help-desk MFA resets (RISK-05).
+2. Audit and tighten NAC/VLAN segmentation separating unmanaged student BYOD subnets from administrative, ERP, and research enclaves (RISK-07).
+3. Adopt a standard Tier-1 SaaS Security and Breach Addendum for new buys and renewals covering seven hard terms: multi-tenant isolation between free and enterprise tiers, JIT customer approval for vendor support access, 24-hour preliminary incident notice with IOCs, 30-day school-specific forensic dataset delivery, signed Certificates of Destruction within 30 days of pilot or contract end, uncapped breach-cost indemnification (covering legal review and 24-month credit monitoring), and mandatory data-export off-ramps during emergency feature shutdowns (RISK-01, RISK-02, RISK-04, RISK-10).
+
+#### Phase 4: Ongoing Governance (180+ Days)
+
+Once the core fixes are live, fold them into normal university governance so they do not decay:
+
+1. Enforce the updated SaaS addendum across all Tier-1 edtech renewals (LMS, SIS, textbook publishers, and student-services vendors) rather than treating Canvas as a one-off case.
+2. Run annual tabletop and operational continuity drills covering the two highest-pressure windows in the academic calendar: an LMS-independent spring finals week and an identity-outage fall move-in week (RISK-09).
+3. Tie third-party breach triggers directly into UTS 165 annual risk assessments and SOC threat hunting so any major edtech compromise automatically elevates campus IdP monitoring for 12 to 18 months.
+
+### 7.4 Key Risk Indicators (KRIs) and Tracking Metrics
+
+Controls only matter if leadership can verify they are working before the next incident hits:
+
+| Metric | Target | Review Cadence | Linked Risks |
+| :--- | :--- | :--- | :--- |
+| Tier-1 SaaS portals with two verified named security contacts | 100% | Quarterly | RISK-02 |
+| Active students, faculty, and staff with verified secondary recovery contacts | 95%+ | Per semester | RISK-08 |
+| Privileged, HR/PeopleSoft, and faculty myUTSA accounts on FIDO2/passkey MFA | 100% (Phase 3); 80%+ campuswide (Year 2) | Monthly | RISK-05 |
+| Critical patch turnaround on internet-facing ERP/SIS platforms (PeopleSoft, Banner) | Under 72 hours | Monthly | RISK-06 |
+| Verified backup RPO for operational portals (Facilities, registration waitlists) | 24 hours or less (immutable) | Quarterly | RISK-09 |
+| Closed SaaS pilots and offboarded vendors with signed Certificates of Destruction | 100% within 30 days | Quarterly | RISK-04 |
+| Tier-1 SaaS renewals carrying the updated breach-SLA and indemnification addendum | 100% of renewals | Semi-annually | RISK-01, RISK-02, RISK-10 |
