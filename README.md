@@ -1,7 +1,8 @@
 # 2026 Higher-Ed GRC Case Study: Instructure Canvas Breach and UTSA Perimeter Containment
 
 Author: Jacob Borton
-Frameworks: NIST CSF 2.0, FERPA, TX-RAMP, 1 TAC Ch. 202, Texas HB 150 (Texas Cyber Command), UTS 165, HECVAT
+Location: San Antonio, TX
+Frameworks: NIST CSF 2.0, MITRE ATT&CK, FERPA, TX-RAMP, 1 TAC Ch. 202, Texas HB 150 (Texas Cyber Command), UTS 165, HECVAT
 
 This repository is an independent Governance, Risk, and Compliance (GRC) case study examining two separate cybersecurity events that disrupted higher education in 2026: the ShinyHunters breach of Instructure Canvas (April through September 2026) and the campus network containment event at the University of Texas at San Antonio (August 2026).
 
@@ -42,9 +43,8 @@ timeline
 
 | Path | Description | Status |
 | :--- | :--- | :--- |
-| [report/full-assessment.md](./report/full-assessment.md) | Sections 1 through 3: Executive Summary, Incident Timeline and Attack Chain, CIA Impact Analysis | Published |
-| report/full-assessment.md (Sections 4-5) | Threat Attribution, MITRE ATT&CK Mapping, Secondary Risk, and NIST CSF 2.0 Control Analysis | In Progress |
-| exhibits/nist-csf-2.0-mapping.md | Standalone NIST CSF 2.0 comparative control matrix | In Progress |
+| [report/full-assessment.md](./report/full-assessment.md) | Sections 1 through 5: Executive Summary, Timeline, CIA Impact, Threat Attribution and MITRE ATT&CK, NIST CSF 2.0 and Shared Responsibility | Published |
+| [exhibits/nist-csf-2.0-mapping.md](./exhibits/nist-csf-2.0-mapping.md) | Standalone NIST CSF 2.0 subcategory matrix comparing vendor failures against campus containment | Published |
 | exhibits/compliance-matrix.md | Regulatory, state law, and litigation analysis (FERPA, TX-RAMP, 1 TAC 202, HB 150, UTS 165) | Planned |
 | exhibits/risk-register.md and .csv | Scored risk register and prioritized remediation roadmap | Planned |
 | appendix/evidence-classification.md | Source log and executive PDF export | Planned |
