@@ -2,7 +2,7 @@
 
 Author: Jacob Borton
 Date: December 2026
-Version: 1.3 (Sections 1-7)
+Version: 1.4 (Final - Sections 1-8)
 Scope: Instructure Canvas SaaS Breach (April-September 2026) and UTSA Network-Edge Containment Event (August 2026)
 Frameworks: NIST CSF 2.0, MITRE ATT&CK, FERPA, TX-RAMP, 1 TAC Ch. 202, Texas HB 150 (Texas Cyber Command), Texas Bus. & Com. Code Ch. 521, UTS 165, HECVAT
 
@@ -15,6 +15,7 @@ Frameworks: NIST CSF 2.0, MITRE ATT&CK, FERPA, TX-RAMP, 1 TAC Ch. 202, Texas HB 
 5. [NIST CSF 2.0 Control Gaps and Shared Responsibility](#5-nist-csf-20-control-gaps-and-shared-responsibility)
 6. [Regulatory, Policy, and Contractual Compliance](#6-regulatory-policy-and-contractual-compliance)
 7. [Risk Register and Remediation Roadmap](#7-risk-register-and-remediation-roadmap)
+8. [Methodology, Source Classification, and References](#8-methodology-source-classification-and-references)
 
 ---
 
@@ -409,3 +410,58 @@ Controls only matter if leadership can verify they are working before the next i
 | Verified backup RPO for operational portals (Facilities, registration waitlists) | 24 hours or less (immutable) | Quarterly | RISK-09 |
 | Closed SaaS pilots and offboarded vendors with signed Certificates of Destruction | 100% within 30 days | Quarterly | RISK-04 |
 | Tier-1 SaaS renewals carrying the updated breach-SLA and indemnification addendum | 100% of renewals | Semi-annually | RISK-01, RISK-02, RISK-10 |
+
+---
+
+## 8. Methodology, Source Classification, and References
+
+Open-source case studies lose credibility fast when verified facts get mixed together with attacker bragging, early news guesses, or unconfirmed rumors. To keep this assessment clean, every fact used in Sections 1 through 7 was sorted into three evidence tiers before it went into the report.
+
+A full source-by-source audit table is in [appendix/evidence-classification.md](../appendix/evidence-classification.md).
+
+### 8.1 Evidence Tiers
+
+- Tier 1 (Primary): Official vendor and university notices, forensic confirmations attributed directly to responding firms, federal and state statutes, regulatory policies, and court filings. These sources form the core timeline, exposure scope, and compliance obligations.
+- Tier 2 (Corroborated Secondary): Published threat-intelligence reports from established security firms, law-firm and higher-ed legal advisories, and local or trade journalism citing named officials or verifiable filings. These sources supply sector context, MITRE ATT&CK behaviors, and operational recovery details.
+- Tier 3 (Unverified or Excluded): Attacker leak-site claims (such as ShinyHunters' unverified 3.65 TB / 275 million record and 231 million unique email numbers), speculative attribution, and informal word-of-mouth accounts without public corroboration. Attacker numbers are mentioned only to warn against treating them as verified totals; uncorroborated informal accounts were left out of the report.
+
+### 8.2 Analytical Boundaries
+
+Three rules kept the findings bounded to what the public record actually supports:
+
+1. No guessing on UTSA's August entry vector or dwell time. UTSA publicly confirmed detecting attempted unauthorized activity at its network edge over August 15-16, 2026, and has not released a public post-mortem. This report does not attribute the August event to ShinyHunters or any other actor.
+2. Separate backup rollbacks from intrusion dates. Official UTSA notices confirmed permanent loss of Facilities Work Request Portal tickets from August 14 through noon August 19 and manual re-queuing of August 14-15 course waitlists. Those dates reflect pre-weekend Recovery Point Objective (RPO) rollbacks during system rebuilds, not proof of earlier attacker access.
+3. Keep operational incidents separate from statutory data breaches. Reporting under 1 TAC Chapter 202 covers unauthorized network activity within 48 hours, while Texas Business and Commerce Code Chapter 521 covers confirmed acquisition of sensitive personal information. Treating both under one label distorts legal risk.
+
+### 8.3 References
+
+#### Primary Disclosures, Statutes, Policy, and Filings (Tier 1)
+
+1. Instructure. Public Canvas security incident updates, CEO Steve Daly May 11, 2026 apology and resolution notice, portal security-contact cutoff notices (July 8 and July 22, 2026), July 14 ShareFile delivery pause update, and September 29, 2026 forensic review completion notice.
+2. University of Texas at San Antonio (UTSA). Official campus IT incident updates, passphrase reset wave instructions, Fall 2026 academic calendar and tuition deadline notices (August 17-25, 2026), and UTSA Facilities Management notice on permanent loss of Facilities Work Request Portal submissions (August 14 through noon August 19, 2026).
+3. Texas Legislature. House Bill 150 (89th Leg.), establishing Texas Cyber Command in San Antonio (operational March 2026).
+4. State of Texas. Texas Government Code Section 2054.603 and 1 Texas Administrative Code (TAC) Chapter 202 (48-hour security incident reporting for state agencies and public institutions of higher education).
+5. State of Texas. Texas Risk and Authorization Management Program (TX-RAMP) cloud security authorization standards.
+6. State of Texas. Texas Business and Commerce Code Chapter 521 (60-day sensitive personal information breach notification) and Texas Attorney General Data Security Breach Reports portal (reviewed through October 12, 2026).
+7. University of Texas System. UTS 165: Information Resources Use and Security Policy.
+8. U.S. Congress. Family Educational Rights and Privacy Act (FERPA), 20 U.S.C. Section 1232g, and Gramm-Leach-Bliley Act (GLBA) Safeguards Rule requirements for Title IV institutions.
+9. U.S. Department of Education, Office of Federal Student Aid (FSA). May 12, 2026 cybersecurity alert and inquiry regarding Instructure's May 11 extortion agreement.
+10. U.S. House Committee on Homeland Security (May 11, 2026) and U.S. Senate Committee on Health, Education, Labor, and Pensions (HELP) (May 12, 2026). Congressional oversight inquiries into the Instructure Canvas compromise.
+11. U.S. District Court for the District of Utah. In re Instructure Data Breach Litigation, Case No. 2:26-cv-00374 (consolidated class actions across three tracks; defense motions to dismiss filed November 23, 2026).
+12. Vallera v. Instructure (filed July 12, 2026). Educator-track civil action challenging the abrupt shutdown of the Free-for-Teacher tier without structured content-export windows.
+13. National Institute of Standards and Technology (NIST). NIST Cybersecurity Framework (CSF) 2.0 (2024) and MITRE ATT&CK Enterprise Matrix.
+
+#### Threat Intelligence, Legal Advisories, and Corroborated Reporting (Tier 2)
+
+14. Mandiant / Google Threat Intelligence Group (GTIG). "Vishing for Access: Tracking the Expansion of ShinyHunters-Branded SaaS Data Theft" (January 30, 2026) covering UNC6661, UNC6671, UNC6240, branded vishing domains, MFA enrollment abuse, and ToogleBox Email Recall.
+15. Google Threat Intelligence Group (GTIG) / Mandiant. Technical disclosure on the ShinyHunters Oracle PeopleSoft campaign affecting 100+ organizations (68% higher education), including PSEMHUB.war, psappsrv.cfg, config.xml, MeshCentral (meshctrl.js), and fanout scripts (June 11, 2026).
+16. Protos Labs. "Canvas x ShinyHunters: Full Intelligence Report" (May 2026), covering April 30 API-key disruptions, Tox negotiation details, adjacent edtech breaches (Infinite Campus, McGraw Hill), TechCrunch email count follow-up, and Canvas Branding baseline audits.
+17. ZeroFox. Threat intelligence assessment on ShinyHunters' Spring 2026 education-sector targeting, including Houghton Mifflin Harcourt (May 2026).
+18. Huntress. Higher-education credential and perimeter threat activity reporting (August 2026).
+19. UC Berkeley Law, Berkeley Center for Law & Technology (BCLT). Legal and cybersecurity panel featuring Bryan Vorndran and Miriam Wugmeister on Canvas inbox sensitivity, the 2024 PowerSchool parallel, and reported post-payout pressure on individual schools (2026).
+20. EDUCAUSE. Higher-education Canvas breach response brief (May 11, 2026).
+21. Reed Smith LLP. Higher-education legal and regulatory compliance advisory on the Canvas compromise (May 14, 2026).
+22. Inside Higher Ed. Reporting on Instructure's May 11 extortion agreement, school-level forensic delivery delays, and institutional remediation arrangements (including the 24-month NYC Public Schools credit monitoring deal).
+23. KSAT 12, News4 San Antonio, SafeMode IT, Cybernews, and SANS NewsBites. Regional and trade coverage of UTSA's August 15-25 network containment, phone and library outages, waitlist resets, double-reset help-desk friction, campus BYOD exposure, Texas Cyber Command's August 19 statement, Judson ISD's initial Salesforce misattribution, and absence of a public UTSA after-action report.
+24. The Record. Reporting on the unsealed U.S. federal indictment of two alleged ShinyHunters members (December 21, 2026).
+25. Dipan Mann (Cloudskope). Independent third-party research noting the September 2025 University of Pennsylvania breach as possible earlier ShinyHunters Canvas activity (tracked strictly as unconfirmed secondary context).

@@ -43,11 +43,13 @@ timeline
 
 | Path | Contents | Status |
 | :--- | :--- | :--- |
-| [report/full-assessment.md](./report/full-assessment.md) | Sections 1-7: Overview, Timeline, CIA Impact, Threat Attribution and MITRE ATT&CK, NIST CSF 2.0, Regulatory/Legal Analysis, and Risk Register / Remediation Roadmap | Published |
+| [report/full-assessment.md](./report/full-assessment.md) | Complete Case Study (Sections 1-8): Overview, Timeline, CIA Impact, Threat Attribution and MITRE ATT&CK, NIST CSF 2.0, Regulatory/Legal Analysis, Risk Register, and Methodology / References | Published |
 | [exhibits/nist-csf-2.0-mapping.md](./exhibits/nist-csf-2.0-mapping.md) | NIST CSF 2.0 subcategory matrix comparing vendor failures and UTSA containment | Published |
 | [exhibits/compliance-matrix.md](./exhibits/compliance-matrix.md) | Regulatory, legal, and contract matrix (HB 150, 1 TAC 202, TX-RAMP, Ch. 521, UTS 165, FERPA, FSA, litigation, insurance) | Published |
 | [exhibits/risk-register.md](./exhibits/risk-register.md) and [.csv](./exhibits/risk-register.csv) | Scored 5x5 risk register, phased remediation roadmap, and machine-readable CSV | Published |
-| appendix/evidence-classification.md | Source log and PDF export | Planned |
+| [appendix/evidence-classification.md](./appendix/evidence-classification.md) | Evidence classification log separating primary records, corroborated secondary intel, and excluded/unverified claims | Published |
+| [LICENSE](./LICENSE) | MIT License | Published |
+| [exports/canvas-utsa-grc-executive-brief-2026.pdf](./exports/canvas-utsa-grc-executive-brief-2026.pdf) | Downloadable executive brief PDF for offline review and portfolio sharing | Published |
 
 ## Disclaimer
 
