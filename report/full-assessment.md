@@ -1,46 +1,47 @@
-# Cascading Risk in Higher Education: A Comparative GRC Assessment of the 2026 Instructure Canvas Breach and UTSA's August Network Containment Event
+# 2026 Higher-Ed GRC Case Study: Instructure Canvas Breach and UTSA Perimeter Containment
 
 Author: Jacob Borton
 Date: December 2026
-Version: 1.1 (Sections 1-5)
+Version: 1.2 (Sections 1-6)
 Scope: Instructure Canvas SaaS Breach (April-September 2026) and UTSA Network-Edge Containment Event (August 2026)
-Frameworks: NIST CSF 2.0, MITRE ATT&CK, FERPA, TX-RAMP, 1 TAC Ch. 202, Texas HB 150 (Texas Cyber Command), UTS 165, HECVAT
+Frameworks: NIST CSF 2.0, MITRE ATT&CK, FERPA, TX-RAMP, 1 TAC Ch. 202, Texas HB 150 (Texas Cyber Command), Texas Bus. & Com. Code Ch. 521, UTS 165, HECVAT
 
 ## Contents
 
 1. [Executive Summary](#1-executive-summary)
 2. [Timeline and Attack Chain](#2-timeline-and-attack-chain)
-3. [CIA Triad Impact and Exposure Analysis](#3-cia-triad-impact-and-exposure-analysis)
-4. [Threat Attribution, MITRE ATT&CK Mapping, and Secondary Risk](#4-threat-attribution-mitre-attck-mapping-and-secondary-risk)
+3. [CIA Triad Impact and Exposure](#3-cia-triad-impact-and-exposure)
+4. [Threat Attribution, MITRE ATT&CK, and Secondary Risk](#4-threat-attribution-mitre-attck-and-secondary-risk)
 5. [NIST CSF 2.0 Control Gaps and Shared Responsibility](#5-nist-csf-20-control-gaps-and-shared-responsibility)
+6. [Regulatory, Policy, and Contractual Compliance](#6-regulatory-policy-and-contractual-compliance)
 
 ---
 
 ## 1. Executive Summary
 
-Between April and August 2026, two major cybersecurity events disrupted higher education and hit the academic calendar at the University of Texas at San Antonio (UTSA). In late April and May, threat actors using the ShinyHunters extortion brand compromised Instructure's Canvas LMS, which serves roughly 30 million active users across more than 8,000 institutions and about 41% of North American higher education. The intrusion forced a global outage during spring finals and exposed student records and private messages. Four months later, UTSA detected attempted unauthorized activity at its campus network edge right before fall classes began, leading the university to shut down core IT systems and delay the start of the semester by three instructional days (five calendar days) for roughly 42,000 students.
+Higher education took two major hits in 2026, and both interrupted the academic calendar at the University of Texas at San Antonio (UTSA). In late April and May, threat actors under the ShinyHunters brand breached Instructure's Canvas LMS. Canvas runs across more than 8,000 schools and roughly 30 million active users, covering about 41% of North American higher education. The breach knocked Canvas offline globally during spring finals and exposed institutional records and private user messages. Four months later, UTSA detected attempted unauthorized activity at its campus network edge right before the fall term. Leadership shut down core campus IT systems and pushed fall classes back three instructional days (five calendar days) for roughly 42,000 students.
 
-### Scope, Separation of Incidents, and Telemetry Limits
+### Scope and Telemetry Limits
 
-Because both incidents hit UTSA within four months, it helps to separate them clearly from the start. Public forensic disclosures confirm they were unrelated events. The Canvas breach began inside Instructure's multi-tenant cloud environment in late April 2026 via vulnerabilities in its unverified Free-for-Teacher product tier. UTSA was affected in May purely as one of thousands of Canvas customers. UTSA's August shutdown was a separate first-party network containment event with no confirmed data loss.
+These were two separate incidents. Public forensic updates confirm the Canvas breach started inside Instructure's own multi-tenant environment in late April through flaws in its unverified Free-for-Teacher tier. UTSA was affected in May just like thousands of other Canvas customers. UTSA's August shutdown was a separate first-party network-edge containment event with no confirmed data exfiltration.
 
-One evidentiary limit applies throughout this assessment: UTSA has not published a formal post-mortem, technical entry vector, or dwell-time report for the August incident. Official statements establish only that unauthorized activity was detected at the network edge over the weekend of August 15-16, 2026. While operational rollback notices later affected transactions back to Friday, August 14, those notices reflect backup recovery points rather than confirmed proof of earlier attacker access.
+There is one big gap in the public record that limits parts of this analysis: UTSA has never released a post-mortem, technical entry vector, or dwell time for August. Official updates only state that attempted unauthorized activity was detected at the network edge over the weekend of August 15-16, 2026. Later recovery notices affected transactions back to Friday, August 14, but that lines up with rolling back to a pre-weekend backup rather than proving attackers were inside on August 14.
 
-UTSA is still a useful institutional case study for looking at both events side by side. The university holds three federal National Center of Academic Excellence (CAE) designations from the NSA and DHS: Cyber Defense (CAE-CD), Cyber Operations (CAE-CO), and Cybersecurity Research (CAE-R). It is also a member of the Defense Intelligence Agency (DIA) Intelligence Community Centers of Academic Excellence (IC-CAE), and it supported the San Antonio launch of Texas Cyber Command under HB 150, which became operational in March 2026. That public profile shapes how leadership weighs operational downtime against the reputational cost of a confirmed breach.
+UTSA is still a strong institutional lens for comparing both events. The school holds three NSA/DHS National Center of Academic Excellence designations (CAE-CD, CAE-CO, and CAE-R), belongs to the DIA IC-CAE network, and helped launch Texas Cyber Command in San Antonio under HB 150 in March 2026. When an institution builds its reputation around cybersecurity, leadership has very little appetite for gambling on a quiet data breach.
 
-### Main Findings
+### Core Findings
 
-- Outsourcing the platform does not transfer the risk. Standard third-party audits and cloud certifications did not catch an architectural flaw that let an unverified free-tier account reach privileged multi-tenant support workflows.
-- Slow vendor forensics keep schools exposed after systems come back online. Instructure needed two to five months to finish school-level reviews and relied on an extortion deletion deal that analysts warned did not stop follow-on pressure against individual institutions.
-- Stopping an intrusion at the perimeter still causes serious operational damage. UTSA prevented confirmed theft of student or employee records in August, but taking SSO, email, campus phones, library systems, registration, and payment portals offline halted normal operations for days and produced permanent operational ticket loss during system rollback.
+- Standard cloud audits did not catch a bad trust boundary. Instructure held cloud compliance certifications, yet an unverified free signup tier still had a path into privileged multi-tenant support workflows.
+- Vendor forensic delays leave schools hanging for months. Instructure took two to five months to finish school-level reviews and signed an extortion deletion deal that researchers warned did not stop direct pressure on individual schools.
+- Blocking an intrusion still carries a heavy operational price. UTSA avoided confirmed theft of student or staff records in August, but pulling SSO, email, phones, library systems, registration, and billing offline halted campus operations for days and caused permanent loss of operational work tickets during rollback.
 
 ---
 
 ## 2. Timeline and Attack Chain
 
-Putting both incidents on one timeline separates what failed inside the vendor's cloud environment from how UTSA handled its own network event later that summer.
+Putting both incidents on the same timeline keeps vendor-side failures separate from UTSA's August containment actions.
 
-### Canvas Exploitation Flow
+### Canvas Attack Path
 
 ```mermaid
 flowchart LR
@@ -55,157 +56,157 @@ flowchart LR
 
 ### Phase 1: Instructure Canvas Compromise (April 25 to May 12, 2026)
 
-Instructure and its external forensics firm, CrowdStrike, confirmed that ShinyHunters targeted Canvas directly. This was separate from a 2025 Salesforce breach tied to the same group that had exposed some Instructure corporate records. The 2026 Canvas intrusion played out in two waves:
+Instructure and CrowdStrike confirmed that ShinyHunters hit the Canvas application directly, separate from a 2025 Salesforce breach by the same group that exposed some Instructure business records. The Canvas intrusion happened in two waves.
 
-1. Wave 1 - Free-for-Teacher bypass and support token theft (April 25 to May 2): The attackers created a self-service Free-for-Teacher account, which required no institutional verification. From there, they submitted a support ticket containing malicious script. When an Instructure support agent opened the ticket, a cross-site scripting (XSS) bug ran in the agent's browser session and handed over a privileged support authorization token. That gave the attackers access to multi-tenant school data without needing a staff password. Instructure caught the abnormal support-account activity on April 29, revoked the access, brought in CrowdStrike, and published an initial disclosure on May 1. Protos Labs also tracked a wave of suspicious access on April 30 that broke third-party tools relying on Canvas API keys.
-2. Wave 2 - Second XSS, OAuth abuse, and global outage (May 6 to May 12): Instructure declared the incident contained on May 6 without paying the attackers. The next day, May 7, ShinyHunters opened another Free-for-Teacher account, exploited a second unpatched XSS bug in the Canvas discussion feature, and worked around the initial patch by abusing the OAuth flow to mint a fresh privileged token. They used that access to push ransom notes into custom CSS login themes across roughly 300 to 330 school portals, pointing victims to a Tox peer-to-peer chat channel. Instructure took Canvas, Canvas Beta, and Canvas Test offline globally during spring finals week. On May 11, CEO Steve Daly apologized for poor transparency and announced an agreement covering all affected schools. Inside Higher Ed reported the deal involved an undisclosed ransom payment in exchange for data return and attacker-supplied "shred logs" claiming the data was deleted.
+In Wave 1 (April 25 to May 2), the attackers signed up for a Free-for-Teacher account without any school verification and submitted a support ticket with malicious script inside. When an Instructure support agent opened the ticket, an XSS bug ran inside the agent's browser session and stole a privileged support authorization token. That gave the attackers multi-tenant access without needing a single staff password. Instructure spotted the abnormal support activity on April 29, revoked the token, brought in CrowdStrike, and put out its first disclosure on May 1. Protos Labs also tracked a wave of suspicious access on April 30 that broke school tools relying on Canvas API keys.
 
-### Phase 2: Forensic Delivery Delays and Federal Oversight (May 11 to November 2026)
+In Wave 2 (May 6 to May 12), Instructure announced on May 6 that the breach was contained and it had not paid a ransom. Twenty-four hours later, on May 7, ShinyHunters registered another Free-for-Teacher account, hit a second unpatched XSS bug inside the Canvas discussion feature, and abused the OAuth flow to mint a fresh privileged token. Using that token, they injected ransom notes into custom CSS login themes across roughly 300 to 330 school portals, pointing victims to a Tox peer-to-peer chat channel. Instructure pulled Canvas, Canvas Beta, and Canvas Test offline worldwide during spring finals week. On May 11, CEO Steve Daly apologized for poor transparency and announced an agreement covering all affected schools. Inside Higher Ed reported that the deal involved an undisclosed payment in exchange for data return and attacker-supplied "shred logs" claiming deletion.
 
-The fallout dragged on for months after Canvas returned online. Federal oversight started almost immediately: the House Committee on Homeland Security (May 11), the Senate HELP Committee (May 12), and the U.S. Department of Education's Federal Student Aid (FSA) office (May 12) all opened inquiries, and the FBI and CISA were notified.
+### Phase 2: Forensic Lag, Oversight, and Litigation (May 11 to December 2026)
 
-Meanwhile, schools waited months to learn which specific students and staff were affected. Instructure set portal registration deadlines on July 8 and July 22 for schools to name security contacts; institutions that missed those cutoffs were pushed into later delivery waves. On July 14, Instructure paused delivery of school exposure files entirely to assess a separate security threat involving its third-party file-transfer vendor, ShareFile. Phased deliveries resumed in late July, and Instructure finished its message-by-message review on September 29, five months after initial access. On the legal side, consolidated federal class actions moved forward in the District of Utah (In re Instructure Data Breach Litigation, Case No. 2:26-cv-00374), where Instructure filed motions to dismiss on November 23, 2026.
+Bringing Canvas back online did not end the incident for schools. Federal inquiries opened right away: the House Committee on Homeland Security (May 11), the Senate HELP Committee (May 12), and the U.S. Department of Education's Federal Student Aid (FSA) office (May 12), alongside FBI and CISA notifications.
+
+For months afterward, schools still did not know which specific users or messages were exposed. Instructure required schools to register security contacts in its portal by July 8 or July 22; institutions that missed those deadlines got pushed into later delivery waves. On July 12, educators filed Vallera v. Instructure over the abrupt shutdown of Free-for-Teacher. On July 14, Instructure paused delivery of school breach datasets completely to investigate a separate security threat at its file-transfer vendor, ShareFile. Phased deliveries started back up in late July, and Instructure finally wrapped up its message-by-message review on September 29, five months after initial access. In federal court, consolidated class actions moved ahead in Utah (In re Instructure Data Breach Litigation, Case No. 2:26-cv-00374), where Instructure filed motions to dismiss on November 23. Late in the year, on December 21, The Record reported that the U.S. unsealed an indictment against two alleged ShinyHunters members.
 
 ### Phase 3: UTSA Network-Edge Containment Event (August 15 to August 25, 2026)
 
-More than three months after Canvas's finals outage, and while schools were still waiting for Instructure's completed message review, UTSA ran into its own perimeter incident. Over the weekend of August 15-16, 2026, UTSA detected attempted unauthorized activity at its campus network edge. Rather than let an unknown intrusion spread during fall move-in, the university shut down services in stages. Campus phone systems went offline on August 17. On August 18, UTSA took my.utsa.edu, Microsoft Outlook, library research systems, course registration, and tuition payment portals offline, and the password-reset system quickly backed up.
+More than three months after Canvas's finals outage, and while schools were still waiting for Instructure's finished message review, UTSA hit a perimeter incident of its own. Over the weekend of August 15-16, 2026, UTSA detected attempted unauthorized activity at its campus network edge. Instead of letting an unknown probe sit on the network during fall move-in, UTSA took systems down in stages. Campus phone systems went offline August 17. On August 18, UTSA pulled my.utsa.edu, Microsoft Outlook, library research systems, course registration, and tuition payment portals offline, and the password-reset portal backed up quickly.
 
-UTSA pushed the start of Fall 2026 classes back three instructional days (five calendar days), from Wednesday, August 19, to Monday, August 24. The tuition payment deadline moved twice, first to August 21 and then to August 24. System restoration also rolled back pre-weekend operational transactions: students who received waitlist notifications on August 14 or August 15 had to be re-added in their original order, and an official UTSA Facilities Management notice confirmed that all work requests submitted through the Facilities Work Request Portal from Friday, August 14, through noon Wednesday, August 19, were permanently lost and could not be recovered.
+UTSA moved the start of Fall 2026 classes back three instructional days (five calendar days), from Wednesday, August 19, to Monday, August 24. The tuition deadline shifted twice, first to August 21 and then to August 24. Restoring systems also rolled back pre-weekend records: students who got waitlist notifications on August 14 or 15 had to be placed back in line manually, and an official UTSA Facilities Management notice confirmed that all work requests entered in the Facilities Work Request Portal from Friday, August 14, through noon Wednesday, August 19, were permanently lost.
 
-To lock down campus accounts, UTSA ran passphrase resets in three-day scheduled waves grouped by last name. Users who had reset their passphrases early had to reset a second time once the updated workflow rolled out, keeping extended in-person Tech Cafe help-desk support open through at least August 25. UTSA stated that its controls stopped the activity at the edge with no evidence of university data access or exfiltration. No attacker was publicly named, no extortion group claimed responsibility, and no UTSA breach notice appeared on the Texas Attorney General portal through October 2026.
+UTSA forced campuswide passphrase resets in three-day scheduled waves grouped by last name. People who reset their passphrases early had to reset a second time once the updated workflow rolled out, keeping extended in-person Tech Cafe help-desk support open through at least August 25. UTSA stated that its controls stopped the activity at the edge with no evidence of data access or theft. No attacker was publicly named, no extortion group took credit, and no UTSA breach notice appeared on the Texas Attorney General portal through October 2026.
 
 ### Master Chronology
 
 | Date (2026) | Track | Event |
 | :--- | :--- | :--- |
 | April 25 | Canvas | ShinyHunters exploits Free-for-Teacher support-ticket XSS to steal a privileged support token and access multi-tenant data. |
-| April 29 - 30 | Canvas | Instructure detects abnormal support-account activity (4-day dwell time), revokes access, and hires CrowdStrike. April 30 suspicious access disrupts API-key tools. |
-| May 1 - 3 | Canvas | Instructure discloses the breach on May 1. Canvas Data 2 suffers a separate 3-day outage, interrupting institutional reporting feeds. |
-| May 6 | Canvas | Instructure announces the initial incident is contained without paying a ransom. |
-| May 7 | Canvas / UTSA | Second XSS in Canvas discussions plus OAuth token minting. 300 to 330 portals defaced via CSS with a Tox negotiation note. Canvas pulled offline globally; UTSA moves Friday finals to the following Thursday. |
-| May 11 - 12 | Canvas | Instructure CEO apologizes and announces an extortion deal covering all schools. House Homeland Security, Senate HELP, and Dept. of Education (FSA) open inquiries. |
-| June 11 | Sector Context | Google Threat Intelligence Group (GTIG) and Mandiant disclose a ShinyHunters Oracle PeopleSoft campaign hitting 100+ organizations (68% higher education). |
-| July 8 - 22 | Canvas | Security-contact portal cutoffs (missed deadlines meant later delivery waves). July 14 pause to assess a separate threat involving ShareFile. |
-| Late July | Canvas | Instructure starts phased delivery of school-specific exposure rosters. |
-| August 14 - 16 | UTSA | Attempted unauthorized activity detected at UTSA's network edge over Aug 15-16. Subsequent recovery rollback affects Aug 14-15 waitlist notifications and Aug 14-19 Facilities work requests. |
-| August 17 - 19 | UTSA | Campus phone systems go offline Aug 17. my.utsa.edu, Outlook, library research systems, registration, and payment portals taken offline Aug 18; password-reset portal backs up. Fall classes delayed for roughly 42,000 students; 3-day last-name passphrase reset waves begin. |
-| August 21 - 25 | UTSA | Tuition deadline moved from Aug 21 to Aug 24. Fall classes begin Aug 24 (three instructional days / five calendar days late). Early resetters forced to reset a second time; extended Tech Cafe support runs through at least Aug 25. |
-| September 29 | Canvas | Instructure completes message-by-message forensic review, five months after initial compromise. |
+| April 29 - 30 | Canvas | Instructure detects abnormal support activity (4-day dwell), revokes access, and hires CrowdStrike. Apr 30 access breaks API-key tools. |
+| May 1 - 3 | Canvas | Instructure discloses the breach May 1. Canvas Data 2 goes down May 1-3, interrupting school reporting feeds. |
+| May 6 | Canvas | Instructure declares the incident contained without paying a ransom. |
+| May 7 | Canvas / UTSA | Second XSS in Canvas discussions plus OAuth token minting. 300-330 login portals defaced via CSS with a Tox note. Canvas pulled offline globally; UTSA moves Friday finals to the following Thursday. |
+| May 11 - 14 | Canvas | Instructure CEO apologizes and announces extortion deal (May 11). House Homeland Security (May 11), Senate HELP (May 12), and ED/FSA (May 12) open inquiries. EDUCAUSE (May 11) and Reed Smith (May 14) issue guidance. |
+| June 11 | Sector Context | GTIG and Mandiant disclose a ShinyHunters Oracle PeopleSoft campaign hitting 100+ organizations (68% higher education). |
+| July 8 - 22 | Canvas | Security-contact portal cutoffs (missed dates meant later delivery waves). Vallera v. Instructure filed July 12. July 14 pause over a ShareFile threat. |
+| Late July | Canvas | Instructure begins phased delivery of school-specific exposure lists. |
+| August 14 - 16 | UTSA | Attempted unauthorized activity detected at UTSA's network edge Aug 15-16. Later rollback affects Aug 14-15 waitlists and Aug 14-19 Facilities work tickets. |
+| August 17 - 19 | UTSA | Campus phones offline Aug 17. my.utsa.edu, Outlook, library systems, registration, and payment portals offline Aug 18; reset portal backs up. Fall classes delayed for ~42,000 students; 3-day last-name passphrase reset waves begin. News4 San Antonio cites Texas Cyber Command "breach" confirmation Aug 19 while UTSA reports no data exfiltration. |
+| August 21 - 25 | UTSA | Tuition deadline pushed from Aug 21 to Aug 24. Fall classes start Aug 24 (3 instructional / 5 calendar days late). Early resetters forced to reset again; extended Tech Cafe support runs through at least Aug 25. |
+| September 29 | Canvas | Instructure finishes message-by-message forensic review, five months after initial access. |
 | November 23 | Canvas | Instructure files motions to dismiss in consolidated federal litigation (D. Utah). |
+| December 21 | Law Enforcement | U.S. unseals indictment against two alleged ShinyHunters members (reported by The Record). |
 
 ---
 
-## 3. CIA Triad Impact and Exposure Analysis
+## 3. CIA Triad Impact and Exposure
 
-Breaking both events down across Confidentiality, Integrity, and Availability shows how two very different failures still end up hitting university operations hard.
+Looking at both incidents through Confidentiality, Integrity, and Availability shows how a vendor breach and a campus shutdown end up causing very different kinds of damage.
 
 ### Confidentiality
 
-Instructure confirmed that unauthorized access reached usernames, institutional email addresses, student ID numbers, course names, enrollment records, and Canvas inbox messages. Both Instructure and CrowdStrike reported no evidence that passwords, dates of birth, government IDs, payment records, course content, or assignment submissions were exposed, and found no movement into other Instructure products like Catalog or Parchment.
+Instructure confirmed unauthorized access to usernames, institutional email addresses, student ID numbers, course names, enrollment records, and Canvas inbox messages. Instructure and CrowdStrike reported no evidence that passwords, dates of birth, government IDs, payment records, course content, or assignment submissions were exposed, and no lateral movement into Catalog or Parchment.
 
-A note on attacker numbers is necessary here. ShinyHunters claimed on its leak site that it stole 3.65 TB of data covering 275 million records across 8,809 institutions. A group representative later told TechCrunch (noted in Protos Labs' reporting) that the unique email count was closer to 231 million. Instructure has not verified any of those figures. In risk reporting, raw record counts cannot be treated as unique people: one student taking five classes across several semesters generates dozens of enrollment rows.
+Attacker counts need to be treated with skepticism. ShinyHunters claimed on its leak site that it stole 3.65 TB covering 275 million records across 8,809 institutions, and a representative later told TechCrunch (noted by Protos Labs) that unique emails were closer to 231 million. Instructure has not verified those numbers. Raw record counts are also inflated by how LMS databases work: one student enrolled across several terms and classes creates dozens of separate enrollment rows.
 
-Even without passwords or financial data, UC Berkeley Law's BCLT and security practitioners flagged the Canvas inbox messages as the most sensitive exposure. Students and instructors routinely send private details through LMS messages, including disability and health accommodations, personal emergencies, and academic conduct issues. That unstructured text complicates statutory breach reviews and hands attackers detailed context for targeted phishing. Poor data retention made the blast radius worse: at least one California school district that only ran a Spring 2024 Canvas pilot found that its old pilot data was still sitting in Instructure's environment and got swept into the 2026 breach.
+Even without passwords or SSNs, UC Berkeley Law's BCLT and security practitioners pointed to Canvas inbox messages as the biggest privacy problem. Students and faculty use LMS messaging for informal conversations that routinely include health issues, disability accommodations, personal emergencies, and academic conduct matters. That unstructured text slows down legal breach reviews and hands attackers detailed context for phishing. Vendor retention hygiene made it worse: at least one California school district that only ran a Spring 2024 Canvas pilot found out its old pilot data was still sitting in Instructure's environment two years later and got swept into the 2026 breach.
 
-In UTSA's August event, university officials reported that perimeter controls stopped the intrusion before it reached core systems and found no evidence that university data was accessed or stolen. Local news coverage on August 19 citing a Texas Cyber Command "breach" confirmation does highlight a messaging gap between a blocked network intrusion and a legally reportable data breach, which is covered later in the regulatory compliance section.
+In UTSA's August event, the university reported that perimeter controls stopped the intrusion before core systems and found no evidence of accessed or stolen data. Local news on August 19 citing a Texas Cyber Command "breach" confirmation created obvious confusion with UTSA's statements, which comes down to a legal terminology gap covered in Section 6.
 
 ### Integrity
 
-During the May 7 re-entry, ShinyHunters showed write access across 300 to 330 customer environments by injecting ransom text into custom CSS login themes (Canvas Admin > Settings > Branding). Core grades and coursework stayed intact, but the defacements shook confidence in the login page and led UTSA to tell students and faculty to clear browser cache and cookies once service came back. On top of that, the May 1 to May 3 Canvas Data 2 outage left a three-day gap for schools relying on automated data feeds for analytics and compliance reporting.
+During the May 7 re-entry, ShinyHunters wrote ransom notes directly into custom CSS login themes (Canvas Admin > Settings > Branding) across 300 to 330 schools. Grades and assignments were not altered, but defacing login portals shook user trust enough that UTSA told students and faculty to clear browser cache and cookies when Canvas returned. Separately, the May 1-3 Canvas Data 2 outage left a three-day hole in automated analytics and reporting feeds.
 
-For UTSA's August event, there is no public evidence that attackers altered university databases, websites, or academic records. However, system recovery itself affected operational record completeness: UTSA Facilities Management disclosed that work requests submitted from August 14 through noon August 19 were permanently lost, and August 14-15 course waitlist notifications had to be manually re-queued.
+For UTSA's August event, there is no public evidence that attackers altered university databases or websites. System restoration itself did affect record completeness, though: Facilities Management confirmed that work tickets from August 14 through noon August 19 were permanently lost, and August 14-15 course waitlists had to be manually rebuilt.
 
 ### Availability and Recovery Point Impact
 
-Both incidents show how predictable choke points in the academic calendar amplify operational risk.
+Academic calendars give attackers predictable high-pressure windows, especially spring finals and fall move-in.
 
-Instructure's emergency shutdown on May 7 cut off Canvas, Canvas Beta, and Canvas Test right in the middle of spring finals. At UTSA, administrators had to push Friday final exams back to the following Thursday, compressing grading deadlines at the end of the term.
+Instructure's May 7 global shutdown hit Canvas, Canvas Beta, and Canvas Test right in the middle of spring finals. At UTSA, Friday final exams had to move to the following Thursday, squeezing end-of-term grading.
 
-UTSA's August containment protected data confidentiality, but its operational impact on campus was wider than the Canvas outage. Taking campus phones (August 17) along with my.utsa.edu, Outlook, library research systems, registration, and tuition payment portals (August 18) offline disrupted voice, email, research, enrollment, and billing all at once. Roughly 42,000 students started classes three instructional days (five calendar days) late on August 24, and the tuition deadline shifted twice to August 24. The permanent loss of Facilities Work Request Portal tickets from August 14 through noon August 19 is a concrete Recovery Point Objective (RPO) finding: even when security teams prevent confidential data theft, rolling enterprise applications back to a clean pre-weekend snapshot can still permanently drop several days of routine operational transactions. To its credit, university leadership confirmed early that fall break and the end-of-semester schedule would not change, which kept the disruption from cascading across the entire fall term.
+UTSA's August containment kept confidential data safe, but its campus outage was actually broader than Canvas's. Taking campus phones down on August 17 and pulling my.utsa.edu, Outlook, library research systems, registration, and tuition portals offline on August 18 halted voice, email, research, enrollment, and billing at the same time. Roughly 42,000 students started classes three instructional days (five calendar days) late on August 24, and the tuition deadline moved twice to August 24. Losing five days of Facilities Work Request Portal tickets (August 14 through noon August 19) is also a clear Recovery Point Objective (RPO) finding: rolling apps back to a clean pre-weekend snapshot protects security, but it still wipes out days of normal operational transactions. On the positive side, UTSA confirmed early that fall break and the end-of-semester schedule would not move, which kept the disruption contained to the first week.
 
-### Reputational Context
+### Reputational Stakes
 
-Executive decisions during an incident depend heavily on what an institution stands to lose. Right before August 2026, UTSA finished its $131 million San Pedro II building for its new College of AI, Cyber and Computing, sitting alongside its $91.8 million San Pedro I facility in downtown San Antonio. Combined with its three NSA/DHS CAE designations, DIA IC-CAE membership, and role helping launch Texas Cyber Command in San Antonio, UTSA's reputation is tied directly to cybersecurity leadership. Facing an active perimeter anomaly right before move-in week, taking a visible five-day outage was a calculated trade to avoid a confirmed breach and much heavier long-term damage.
+Right before August 2026, UTSA wrapped up its $131 million San Pedro II building for its new College of AI, Cyber and Computing next to its $91.8 million San Pedro I building downtown. Add its three NSA/DHS CAE designations, DIA IC-CAE status, and work supporting the San Antonio launch of Texas Cyber Command, and UTSA's public brand is tied directly to cybersecurity. Seeing an edge anomaly right before move-in week, leadership chose a visible five-day shutdown over risking a confirmed breach that would have done far more lasting damage.
 
-### Comparative CIA Summary
+### CIA Summary
 
 | Dimension | Instructure Canvas Breach (May 2026) | UTSA Network-Edge Event (August 2026) |
 | :--- | :--- | :--- |
-| Confidentiality | High. Confirmed exposure of names, emails, student IDs, enrollments, and Canvas inbox messages. Passwords and financial data unaffected. | None confirmed. Intrusion stopped at perimeter before core systems; no verified exfiltration. |
-| Integrity | Moderate. Custom CSS login defacements across 300-330 schools; May 1-3 Canvas Data 2 reporting gap. | Low for attacker tampering. Operational rollback caused permanent loss of Aug 14-19 Facilities work tickets and reset of Aug 14-15 waitlists. |
-| Availability | High. Global LMS outage during spring finals; UTSA Friday exams moved to the following Thursday. | High. Fall classes delayed three instructional days (five calendar days) for roughly 42,000 students; SSO, Outlook, phones, library, registration, and payment portals offline; tuition pushed to Aug 24. |
-| Main GRC Lesson | Concentration risk in multi-tenant SaaS platforms and slow vendor disclosure timelines. | Even successful perimeter containment carries heavy operational downtime and real RPO rollback costs. |
+| Confidentiality | High. Names, emails, student IDs, enrollments, and Canvas inbox messages exposed. Passwords and financial records safe. | None confirmed. Activity stopped at the perimeter; no confirmed exfiltration. |
+| Integrity | Moderate. Custom CSS login defacements at 300-330 schools; May 1-3 Canvas Data 2 reporting gap. | Low for attacker tampering. Rollback dropped Aug 14-19 Facilities work tickets and reset Aug 14-15 waitlists. |
+| Availability | High. Global LMS shutdown during spring finals; UTSA moved Friday exams to the following Thursday. | High. Fall classes delayed 3 instructional days (5 calendar days) for ~42,000 students; SSO, Outlook, phones, library, registration, and payments offline; tuition shifted to Aug 24. |
+| Core Takeaway | Multi-tenant SaaS concentration risk and slow vendor forensics. | Clean perimeter containment still carries heavy downtime and RPO rollback costs. |
 
 ---
 
-## 4. Threat Attribution, MITRE ATT&CK Mapping, and Secondary Risk
+## 4. Threat Attribution, MITRE ATT&CK, and Secondary Risk
 
-Public disclosures show that the May Canvas breach and UTSA's August network incident were operationally separate. Still, any serious GRC review has to look at the wider 2026 threat environment in higher education. That means separating what is confirmed, what is plausible without over-attributing, and how a major third-party leak creates follow-on risk months later.
+Even though the May Canvas breach and UTSA's August event were separate incidents, a GRC review still has to account for the wider 2026 threat picture in higher education. That means being clear about what is proven, refusing to guess on attribution where evidence is missing, and tracking how a major third-party leak raises downstream risk months later.
 
-### Attribution and Risk Confidence Table
+### Attribution Confidence Table
 
 | Question | Assessment | Basis |
 | :--- | :--- | :--- |
-| Was the ShinyHunters ecosystem behind the April-May 2026 Canvas breach? | Confirmed (High Confidence) | Backed by Instructure disclosures, CrowdStrike forensics, Protos Labs analysis, and ShinyHunters' own extortion claims around Free-for-Teacher XSS and OAuth token theft. |
-| Was ShinyHunters directly behind UTSA's August 15-16 network-edge event? | Unconfirmed / Plausible (Low Confidence) | Sector targeting, Oracle PeopleSoft overlap, and calendar timing fit their 2026 pattern, but no public IOCs, after-action telemetry, or leak-site claims exist. |
-| Did the May Canvas leak increase UTSA's downstream identity risk by August? | Likely (Moderate-High Confidence) | Exposed emails, student IDs, and private Canvas messages, along with reported direct pressure on some impacted schools after the May 11 deal, weakened campus identity assurance regardless of who launched later probes. |
+| Was the ShinyHunters ecosystem behind the April-May 2026 Canvas breach? | Confirmed (High Confidence) | Confirmed across Instructure disclosures, CrowdStrike forensics, Protos Labs analysis, and ShinyHunters' own extortion claims around Free-for-Teacher XSS and OAuth abuse. |
+| Was ShinyHunters behind UTSA's August 15-16 network-edge event? | Unconfirmed / Plausible (Low Confidence) | Education targeting, Oracle PeopleSoft overlap, and calendar timing match their 2026 activity, but zero public IOCs, after-action logs, or leak-site claims exist. |
+| Did the May Canvas breach raise UTSA's identity risk by August? | Likely (Moderate-High Confidence) | Exposed emails, student IDs, and private Canvas messages, plus reported direct pressure on impacted schools after May 11, weakened campus identity assurance regardless of who ran later probes. |
 
 ### MITRE ATT&CK Mapping
 
-Mapping confirmed Canvas steps alongside documented 2026 ShinyHunters SaaS and PeopleSoft techniques and modeled downstream campus risks ties technical adversary behavior directly to defensive controls.
-
-| Scope | Tactic | Technique | Behavior | Status |
+| Scope | Tactic | Technique | Observed or Modeled Activity | Status |
 | :--- | :--- | :--- | :--- | :--- |
 | Canvas Waves 1 & 2 | Initial Access | T1190 - Exploit Public-Facing Application | Created unverified Free-for-Teacher accounts and planted XSS payloads in support tickets (Apr 25) and discussions (May 7). | Confirmed |
-| Canvas Waves 1 & 2 | Credential Access | T1528 - Steal Application Access Token | Hijacked a privileged support authorization token (Wave 1) and abused OAuth to mint a fresh privileged token (Wave 2) without staff passwords. | Confirmed |
-| Canvas Multi-Tenant Pivot | Initial Access / Lateral Impact | T1199 - Trusted Relationship | Used high-privilege vendor support access to pull institutional data across thousands of customer tenants from one control plane. | Confirmed |
+| Canvas Waves 1 & 2 | Credential Access | T1528 - Steal Application Access Token | Hijacked a privileged support token (Wave 1) and abused OAuth to mint a fresh privileged token (Wave 2) without staff passwords. | Confirmed |
+| Canvas Multi-Tenant Pivot | Initial Access / Lateral Impact | T1199 - Trusted Relationship | Used broad vendor support access to pull institutional data across thousands of customer tenants. | Confirmed |
 | Canvas Collection | Collection | T1213 - Data from Information Repositories | Accessed multi-tenant enrollment records, user IDs, and Canvas inbox messages. | Confirmed |
-| Canvas Wave 2 Impact | Impact | T1491.002 - External Defacement | Injected ransom notes naming a Tox channel into custom CSS login themes across 300-330 schools, forcing a global finals outage. | Confirmed |
+| Canvas Wave 2 Impact | Impact | T1491.002 - External Defacement | Injected ransom notes naming a Tox channel into custom CSS login themes at 300-330 schools, forcing a global outage. | Confirmed |
 | June 2026 PeopleSoft Campaign | Persistence | T1505.003 - Web Shell | Dropped JSP webshells into WebLogic (PSEMHUB.war) across 100+ organizations (68% higher ed), per GTIG/Mandiant. | Confirmed (Sector) |
 | June 2026 PeopleSoft Campaign | Command and Control | T1219 - Remote Access Software | Used MeshCentral (meshctrl.js) and lateral scripts ([victim]_fanout.sh) after reading psappsrv.cfg and WebLogic config.xml. | Confirmed (Sector) |
-| ShinyHunters SaaS Ecosystem | Initial Access | T1566.004 - Spearphishing Voice (Vishing) | IT help-desk vishing calls pushing targets to lookalike login domains (sso.com, internal.com), per Mandiant/GTIG (Jan 2026). | Confirmed (Brand TTP) |
+| ShinyHunters SaaS Ecosystem | Initial Access | T1566.004 - Spearphishing Voice (Vishing) | IT help-desk vishing calls sending targets to lookalike login sites (sso.com, internal.com), per Mandiant/GTIG (Jan 2026). | Confirmed (Brand TTP) |
 | ShinyHunters SaaS Ecosystem | Persistence / Defense Evasion | T1556.006 - MFA & T1564.008 - Email Hiding Rules | Enrolling attacker-controlled MFA devices and using tools like ToogleBox Email Recall to delete Okta "Security method enrolled" emails within minutes. | Confirmed (Brand TTP) |
-| Downstream Campus Risk | Initial Access | T1566 - Phishing & T1078 - Valid Accounts | Using stolen Canvas emails, IDs, and private message context for targeted phishing, vishing, and campus SSO (myUTSA) account takeover. | Modeled Risk |
+| Downstream Campus Risk | Initial Access | T1566 - Phishing & T1078 - Valid Accounts | Using leaked Canvas emails, IDs, and private message text for targeted phishing, vishing, and campus SSO (myUTSA) takeover. | Modeled Risk |
 
-### Why Threat Overlap Deserves Attention
+### 2026 Threat Overlap in Higher Education
 
-Even without attributing UTSA's August incident, the broader 2026 threat intelligence explains why universities had to stay on high alert all summer.
+Without blaming UTSA's August event on ShinyHunters, published threat intel from 2026 explains why university security teams were on edge all summer.
 
-In a January 30, 2026 report (Vishing for Access: Tracking the Expansion of ShinyHunters-Branded SaaS Data Theft), Mandiant and GTIG showed that ShinyHunters is not one tight-knit group. It is a loose extortion ecosystem spanning multiple clusters, including UNC6661, UNC6671, and UNC6240. Across spring 2026, Protos Labs and ZeroFox tracked an active run against education vendors: Infinite Campus in March (via Salesforce), McGraw Hill in April, Instructure Canvas in April and May, and Houghton Mifflin Harcourt in May. That left universities dealing with overlapping third-party exposure at the same time.
+Mandiant and GTIG reported on January 30, 2026 (Vishing for Access: Tracking the Expansion of ShinyHunters-Branded SaaS Data Theft) that ShinyHunters is not one single group. It is a loose extortion ecosystem spanning multiple clusters including UNC6661, UNC6671, and UNC6240. Across spring 2026, Protos Labs and ZeroFox tracked a steady run against education vendors: Infinite Campus in March (via Salesforce), McGraw Hill in April, Instructure Canvas in April and May, and Houghton Mifflin Harcourt in May. Schools were taking overlapping third-party hits at the same time.
 
-Then on June 11, 2026, GTIG and Mandiant disclosed that ShinyHunters had shifted to exploiting an Oracle PeopleSoft flaw across more than 100 organizations, with 68% of victims in higher education and over 300 instances hit. GTIG published concrete artifacts from that campaign: attackers dropped JSP webshells into WebLogic (PSEMHUB.war), checked psappsrv.cfg and WebLogic config.xml to map internal subnets, ran a lateral script ([victim]_fanout.sh) over MeshCentral (meshctrl.js), and left README-IF-YOU-SEE-THIS-YOUVE-BEEN-HACKED.TXT files behind. UTSA runs Oracle PeopleSoft for employee and HR self-service (behind myUTSA logins) alongside Banner for student records. Even with patches applied, running the exact enterprise stack being hunted that summer kept UTSA inside an active target pool.
+Then on June 11, 2026, GTIG and Mandiant disclosed a ShinyHunters Oracle PeopleSoft campaign hitting more than 100 organizations, with 68% of them in higher education and over 300 instances compromised. GTIG published specific artifacts from those intrusions: JSP webshells placed in WebLogic (PSEMHUB.war), reads of psappsrv.cfg and WebLogic config.xml to map internal subnets, lateral scripts ([victim]_fanout.sh) run through MeshCentral (meshctrl.js), and README-IF-YOU-SEE-THIS-YOUVE-BEEN-HACKED.TXT files. UTSA runs Oracle PeopleSoft for employee and HR self-service behind myUTSA credentials alongside Banner for student records. Even with patches installed, running the exact enterprise software being hunted kept UTSA in an active recon pool.
 
-There is also direct concern about how stolen Canvas data was handled after May 11. During a UC Berkeley Law (BCLT) panel featuring former FBI Cyber Division Assistant Director Bryan Vorndran and privacy attorney Miriam Wugmeister, speakers compared Canvas directly to the 2024 PowerSchool breach, where districts were extorted again after a central ransom payment. Panelists noted evidence that ShinyHunters was already pressuring some of the ~8,800 affected schools directly despite Instructure's non-extortion agreement. Combined with Mandiant's documented vishing playbook (calling targets while posing as IT, sending them to sso.com or internal.com phishing domains, enrolling rogue MFA devices, and wiping Okta enrollment emails with ToogleBox Email Recall), leaked Canvas inbox context gives attackers strong social-engineering material.
+Post-payout risk from Canvas also did not disappear on May 11. At a UC Berkeley Law (BCLT) panel with former FBI Cyber Division Assistant Director Bryan Vorndran and privacy attorney Miriam Wugmeister, speakers compared Canvas to the 2024 PowerSchool breach, where school districts got extorted again after a central ransom payout. Panelists noted evidence that ShinyHunters was already pressuring some of the ~8,800 affected schools directly despite Instructure's non-extortion deal. Pair leaked Canvas inbox context with Mandiant's vishing playbook (impersonating IT over the phone, steering victims to sso.com or internal.com, enrolling rogue MFA devices, and wiping Okta enrollment emails with ToogleBox Email Recall), and attackers have strong material for account takeover.
 
-UTSA's August response also matches an identity-focused containment posture. Instead of isolating one server, UTSA shut down my.utsa.edu SSO and Outlook and forced campuswide passphrase resets across three-day waves right before fall classes started, mirroring the calendar pressure seen during May finals.
+UTSA's August response fits an identity-heavy containment posture. Instead of quarantining a single host, UTSA cut my.utsa.edu SSO and Outlook and forced campuswide passphrase resets in three-day waves right before fall classes started.
 
-### Why Public Attribution Stops Short
+### Limits on Attribution
 
-Three limits keep a careful analyst from pinning UTSA's August event on ShinyHunters:
+Three facts stop any disciplined analyst from attributing UTSA's August event to ShinyHunters:
 
-- No public forensic indicators exist. Linking UTSA's August event to a specific actor would require matching artifacts like PSEMHUB.war webshells, meshctrl.js staging servers, or vishing domain logs. UTSA has not released an after-action report or entry vector, so there is no public telemetry to match.
-- Silence from an extortion group proves nothing either way. Extortion crews make money by stealing data and shaming victims on leak sites. If ShinyHunters probed UTSA and got blocked with zero stolen data, they would have no reason to post about it. From the outside, though, a blocked probe looks the same whether it came from ShinyHunters, a ransomware affiliate, an initial access broker, or automated scanning.
-- Higher education was getting hit from all directions in 2026. Huntress documented heavy credential and exposure targeting across universities all year, and local security practitioners quoted by KSAT during UTSA's outage pointed out that automated scanning and AI-assisted recon have made constant probing of public university infrastructure routine.
+- There are no public IOCs. Tying UTSA's incident to ShinyHunters would require matching artifacts like PSEMHUB.war, meshctrl.js, or vishing domain logs. UTSA has not published an after-action report or entry vector.
+- Silence on a leak site proves nothing. Extortion actors only post when they have stolen data to use as leverage. A blocked ShinyHunters probe would stay quiet, but from the outside it looks identical to a blocked ransomware affiliate, an initial access broker, or automated internet scanning.
+- Universities were getting scanned constantly in 2026. Huntress tracked heavy credential and perimeter targeting across higher education all year, and local practitioners interviewed by KSAT during UTSA's outage noted that automated scanning and AI-assisted recon keep public university networks under constant pressure.
 
-### Secondary Notes on Misattribution and Earlier Activity
+### Misattribution and Precursor Notes
 
-Two side findings from 2026 reporting are worth documenting separately.
+Two side details from 2026 reporting are worth separating out.
 
-First, vague early vendor disclosures waste local response time. After Instructure's initial May notices, San Antonio-area district Judson ISD initially attributed the Canvas problem to the 2025 Salesforce vulnerability while rotating sync keys and resetting Canvas admin passwords as a precaution. When SaaS vendors hold back root-cause details, school IT teams burn hours chasing the wrong entry point.
+First, vague early vendor disclosures waste local response hours. After Instructure's early May notices, San Antonio-area district Judson ISD initially pointed to the 2025 Salesforce breach while rotating sync keys and resetting Canvas admin passwords. When vendors hold back root-cause facts, school IT teams spend hours locking down the wrong thing.
 
-Second, independent researcher Dipan Mann (Cloudskope) argued that April 2026 may not have been the start of ShinyHunters' Canvas targeting, pointing to a September 2025 University of Pennsylvania breach whose data surfaced in March 2026 as a possible earlier test run. Instructure has not confirmed that link, so it stays in this report as secondary third-party analysis rather than verified fact.
+Second, independent researcher Dipan Mann (Cloudskope) argued that ShinyHunters' Canvas activity may have started earlier, pointing to a September 2025 University of Pennsylvania breach whose data surfaced in March 2026. Instructure has not confirmed that connection, so it sits here strictly as secondary research rather than confirmed fact.
 
-### Defensive Checks Based on 2026 Intel
+### Practical Hunting Checks
 
-These findings translate into three practical hunting checks for university security teams:
+The 2026 reporting points straight to three concrete checks for university security teams:
 
-- Audit Canvas Admin > Settings > Branding (custom CSS and JS overrides) against a clean pre-April 30, 2026 baseline, and review API-key logs for unusual spikes around April 30 (per Protos Labs).
-- Check Oracle PeopleSoft and WebLogic hosts for PSEMHUB.war webshells, unauthorized reads of psappsrv.cfg or config.xml, MeshCentral (meshctrl.js) artifacts, [victim]_fanout.sh traces, and README-IF-YOU-SEE-THIS-YOUVE-BEEN-HACKED.TXT markers (per GTIG/Mandiant).
-- Alert on new MFA device enrollments directly from IdP logs inside the SIEM rather than relying on user notification emails, which tools like ToogleBox Email Recall can erase before anyone notices (per Mandiant).
+- Compare Canvas Admin > Settings > Branding (custom CSS and JS overrides) against a pre-April 30, 2026 baseline and check API-key logs around April 30 (Protos Labs).
+- Search Oracle PeopleSoft and WebLogic servers for PSEMHUB.war webshells, unexpected reads of psappsrv.cfg or config.xml, MeshCentral (meshctrl.js), [victim]_fanout.sh, and README-IF-YOU-SEE-THIS-YOUVE-BEEN-HACKED.TXT (GTIG/Mandiant).
+- Pull IdP MFA-enrollment events straight into SIEM alerts instead of counting on user notification emails, which ToogleBox Email Recall can delete within minutes (Mandiant).
 
-### Cascading Risk Model
+### Secondary Risk Flow
 
-From a GRC standpoint, proving who knocked on UTSA's edge in August is not required to justify stronger controls. The May Canvas leak and five-month forensic lag degraded baseline campus identity confidence across higher education.
+You do not need to prove who hit UTSA's perimeter in August to see the governance risk. The May Canvas leak and five-month forensic lag lowered baseline confidence in campus identity hygiene all summer.
 
 ```mermaid
 flowchart TD
@@ -217,41 +218,106 @@ flowchart TD
     F --> G[UTSA Containment: SSO, Outlook, Phone Halt and Passphrase Reset Waves]
 ```
 
-Looking at both events together, UTSA's choice to take a five-day calendar delay and rotate campus passphrases makes sense in a summer where third-party breaches had already weakened confidence in campus identity hygiene.
-
 ---
 
 ## 5. NIST CSF 2.0 Control Gaps and Shared Responsibility
 
-Mapping both incidents against NIST CSF 2.0 highlights a basic rule of cloud risk management: a university can outsource hosting, but it still owns the risk when systems fail.
+Mapping both incidents against NIST CSF 2.0 comes down to one practical reality: a school can outsource hosting, but it still owns the fallout when a vendor gets hit.
 
-### SaaS Shared Responsibility Split (Canvas Lens)
+### SaaS Shared Responsibility Split (Canvas)
 
-| Control Area | Instructure (Vendor) | UTSA (Institution) | What Broke or Created Friction in 2026 |
+| Area | Instructure (Vendor) | UTSA (Institution) | 2026 Failure or Friction Point |
 | :--- | :--- | :--- | :--- |
-| Application Security | Input sanitization, XSS prevention, OAuth scoping, CSP headers | Checking secure-SDLC and pen-test evidence via HECVAT/TX-RAMP; auditing Canvas Branding baselines | Two vendor XSS flaws and OAuth token minting slipped past static compliance audits; CSS overrides hit 300-330 schools. |
-| Tenant Isolation and Support | Isolating Free-for-Teacher from paid school tenants; least-privilege support tools | Requiring tenant-isolation and Just-in-Time (JIT) support-access terms in contracts | Unverified free signup reached cross-tenant support tokens with no customer approval step. |
-| Identity, MFA, and Network | Protecting vendor admin/support logins and SSO endpoints | Securing myUTSA SSO with FIDO2/passkey MFA, segmenting student BYOD networks, rotating LTI/API keys, pre-registering recovery contacts | Mandiant-documented vishing defeats push/SMS MFA; August reset exposed unverified recovery profiles and double-reset friction. |
-| Data Lifecycle | Deleting expired data on schedule; vetting sub-processors (e.g., ShareFile) | Verifying pilot/offboarding deletion; governing sensitive content in LMS messages | Dormant Spring 2024 pilot data stayed in Canvas; July 14 ShareFile threat delayed breach rosters. |
-| Incident Notice and Continuity | Timely root-cause updates, IOCs, and affected-user lists within SLA | Naming two individual security contacts in vendor portals; tracking cutoffs; running LMS-independent exam/move-in plans; testing backup RPOs | Five-month message review tail; schools missing July 8 / July 22 cutoffs dropped into later waves; UTSA Aug rollback dropped Aug 14-19 Facilities work tickets. |
+| App Security | Input sanitization, XSS fixes, OAuth scoping, CSP headers | Reviewing SDLC/pen-test proof via HECVAT/TX-RAMP; checking Canvas Branding baselines | Two XSS bugs and OAuth token minting slipped past compliance audits; CSS overrides hit 300-330 schools. |
+| Tenant Isolation and Support | Separating Free-for-Teacher from paid tenants; least-privilege support tools | Requiring tenant-isolation and JIT support-approval clauses in contracts | Unverified free signup reached cross-tenant support tokens with no customer approval step. |
+| Identity, MFA, and Network | Securing vendor admin/support logins and SSO endpoints | Protecting myUTSA SSO with FIDO2/passkey MFA, segmenting student BYOD networks, rotating LTI/API keys, keeping recovery contacts current | Mandiant vishing TTPs beat SMS/push MFA; August reset exposed unverified recovery contacts and double-reset issues. |
+| Data Lifecycle | Deleting expired data on schedule; vetting sub-processors (ShareFile) | Auditing pilot/offboarding deletion; governing sensitive content in LMS messages | Dormant Spring 2024 pilot data stayed in Canvas; July 14 ShareFile threat delayed breach rosters. |
+| Incident Notice and Continuity | Timely root-cause updates, IOCs, and school rosters within SLA | Naming two individual security contacts in vendor portals; tracking cutoffs; running LMS-independent continuity plans; testing backup RPOs | Five-month message review tail; schools missing July 8 / July 22 cutoffs dropped into later waves; UTSA rollback dropped Aug 14-19 Facilities work tickets. |
 
-### NIST CSF 2.0 Comparison
+### NIST CSF 2.0 Side-by-Side
 
-A subcategory-level breakdown is available in [exhibits/nist-csf-2.0-mapping.md](../exhibits/nist-csf-2.0-mapping.md).
+The full subcategory matrix is in [exhibits/nist-csf-2.0-mapping.md](../exhibits/nist-csf-2.0-mapping.md).
 
-| CSF 2.0 Function | Categories | Instructure Canvas (Vendor) | UTSA August Event (Institution) |
+| Function | Categories | Instructure Canvas (Vendor) | UTSA August Event (Institution) |
 | :--- | :--- | :--- | :--- |
-| Govern (GV) | GV.SC, GV.RR, GV.RM | Weak. Failed to isolate free-tier accounts from enterprise support; had no pre-set customer security contact registry; agreed to an extortion deal without school input while direct pressure on schools was later reported. | Mixed. Executive leadership acted quickly to protect data across roughly 42,000 students, but standard SaaS contracts left the university stuck with slow vendor breach-notification timelines across overlapping edtech tools. |
-| Identify (ID) | ID.AM, ID.RA | Weak. Underestimated the impact of cross-tenant support tokens and private inbox text across 8,000+ schools; kept old pilot data (Spring 2024 district pilot); ran into a July fourth-party threat via ShareFile. | Solid with structural limits. Prioritized my.utsa.edu SSO, Outlook, and PeopleSoft/Banner access properly, while operating a campus network with tens of thousands of unmanaged student BYOD devices every term. |
-| Protect (PR) | PR.AA, PR.PS, PR.DS | Major failure. Two XSS sanitization bugs, weak OAuth token-minting controls, and over-privileged support sessions with no tenant boundary or JIT approval. | Mixed. Executed campuswide passphrase resets quickly, but unverified users without secondary contact info backed up manual recovery. Legacy MFA remains vulnerable to vishing without FIDO2/passkeys. |
-| Detect (DE) | DE.CM, DE.AE | Weak. Four-day dwell time (Apr 25-29), April 30 API-key disruptions, and incomplete scoping that missed the discussion XSS before claiming containment on May 6. | Effective. Edge monitoring caught unauthorized activity over the Aug 15-16 weekend before core databases were reached (dwell time not publicly disclosed). |
-| Respond (RS) | RS.MA, RS.CO, RS.MI | Weak. Early transparency drew heavy criticism (CEO apologized May 11) and fed regional misattribution (Judson ISD). Message review took five months (Sept 29) alongside strict July 8 / July 22 portal cutoffs. | Mixed with strong RS.CO. Containment stopped confirmed data theft, and observers credited UTSA for daily or twice-daily transparent updates covering phone outages, reset backlogs, and keeping fall break and semester end dates intact. Shutting down phones, SSO, Outlook, library, registration, and payments together showed tight coupling. |
-| Recover (RC) | RC.RP, RC.CO | Mixed. Shut down Free-for-Teacher permanently, patched XSS/OAuth paths, narrowed support rights (slowing ticket replies), and added a security-contact field. Abrupt Free-for-Teacher termination sparked educator litigation (Vallera v. Instructure). | Mixed. Services returned and Fall classes started Aug 24 (tuition deadline pushed to Aug 24), but Aug 18 reset backlogs, manual Tech Cafe queues, and double resets stretched support through at least Aug 25. Pre-weekend snapshot rollback also caused permanent loss of Aug 14-19 Facilities work tickets and reset of Aug 14-15 waitlists. |
+| Govern (GV) | GV.SC, GV.RR, GV.RM | Weak. No separation between free-tier accounts and enterprise support; no pre-built customer security contact list; signed an extortion deal without school consent while direct pressure on schools was later reported. | Mixed. Leadership acted decisively to protect data across ~42,000 students, but standard SaaS contracts left the school stuck with slow vendor notice timelines across multiple edtech tools. |
+| Identify (ID) | ID.AM, ID.RA | Weak. Misjudged blast radius of cross-tenant support tokens and private messages across 8,000+ schools; retained old pilot data (Spring 2024 district); hit a July fourth-party issue via ShareFile. | Solid with real constraints. Prioritized my.utsa.edu SSO, Outlook, and PeopleSoft/Banner properly while running a network with tens of thousands of unmanaged student BYOD devices every term. |
+| Protect (PR) | PR.AA, PR.PS, PR.DS | Major failure. Two XSS bugs, weak OAuth token-minting controls, and broad support-agent tokens with no tenant boundary or JIT approval. | Mixed. Rotated campus passphrases quickly, but users without pre-registered secondary contacts backed up manual recovery. Legacy MFA stays vulnerable to vishing without FIDO2/passkeys. |
+| Detect (DE) | DE.CM, DE.AE | Weak. Four-day dwell time (Apr 25-29), Apr 30 API-key disruptions, and incomplete scoping missed the discussion XSS before claiming containment May 6. | Effective. Edge monitoring caught unauthorized activity over Aug 15-16 before core databases were reached (dwell time not disclosed). |
+| Respond (RS) | RS.MA, RS.CO, RS.MI | Weak. Early transparency drew heavy criticism (CEO apologized May 11) and fed regional misattribution (Judson ISD). Message review ran five months (Sept 29) alongside strict July 8 / July 22 portal cutoffs. | Mixed with strong RS.CO. Containment prevented confirmed data theft, and UTSA got well-earned credit for daily or twice-daily status updates covering phone outages, reset backlogs, and keeping fall break and semester end dates intact. Cutting phones, SSO, Outlook, library, registration, and payments all at once showed tight service coupling. |
+| Recover (RC) | RC.RP, RC.CO | Mixed. Killed Free-for-Teacher, patched XSS/OAuth paths, tightened support access (slowing ticket replies), and added a security-contact setting. Abrupt Free-for-Teacher shutdown triggered educator litigation (Vallera v. Instructure). | Mixed. Core services returned and Fall classes started Aug 24 (tuition pushed to Aug 24), but Aug 18 reset backlogs, Tech Cafe queues, and double resets stretched support through at least Aug 25. Snapshot rollback also dropped Aug 14-19 Facilities work tickets and reset Aug 14-15 waitlists. |
 
-### Key Control Findings
+### Main Control Gaps
 
-1. Broken multi-tenant trust boundary (PR.AA / PR.PS): The Canvas breach did not rely on an exotic zero-day. It happened because an unverified public signup tier fed directly into support staff sessions holding cross-tenant production tokens. Patching the first ticket vector without auditing nearby OAuth token flows allowed re-entry within 24 hours.
-2. Recovery and fourth-party vendor friction (GV.SC / RC.RP): Vendor governance stumbled even after containment. The July 14 ShareFile threat stalled breach-file delivery, schools that missed July 8 and July 22 security-contact deadlines dropped into later waves (showing why two named individuals beat an unmonitored shared inbox), and cutting off Free-for-Teacher abruptly without clean export windows triggered the Vallera v. Instructure educator lawsuit.
-3. Identity-recovery bottlenecks, double resets, and RPO data loss (PR.AA / RC.RP): UTSA's August recovery exposed three concrete operational lessons. First, automated resets required pre-registered secondary contact info, pushing unverified users into manual verification at the Tech Cafe while the reset portal backed up on August 18. Second, shifting to three-day last-name waves meant people who reset early had to reset a second time, keeping extended help-desk support running through at least August 25. Third, restoring applications to pre-weekend clean states permanently dropped operational tickets in the Facilities Work Request Portal from August 14 through noon August 19 and required manual re-queuing of August 14-15 course waitlists. Auditing recovery contact enrollment, pre-testing wave rotation, and narrowing backup RPO windows for operational portals directly improve resilience.
-4. Higher-ed BYOD exposure and phishing-resistant MFA (ID.AM / PR.AA): As security analysts noted in KSAT coverage of the UTSA outage, universities deal with tens of thousands of unmanaged student BYOD devices joining the network every semester. Because schools cannot lock down personal laptops like corporate endpoints, and because ShinyHunters clusters actively use help-desk vishing and ToogleBox alert suppression to bypass SMS or push MFA, strict network segmentation and FIDO2/WebAuthn passkeys are essential compensating controls.
-5. Strong crisis updates vs. coupled campus services (RS.CO / RS.MI): UTSA's communications stood out positively during the August outage. Daily and sometimes twice-daily updates gave students and staff straight answers on phone outages, password backlogs, and semester calendar stability. The downside was infrastructure coupling: cutting off phones (Aug 17) alongside SSO, Outlook, library research, registration, and billing (Aug 18) showed that without decoupled out-of-band comms and fallback move-in workflows, even a clean perimeter stop still causes multi-day campus downtime.
+1. Broken multi-tenant trust boundary (PR.AA / PR.PS): Canvas did not fall to an exotic zero-day. An unverified public signup page fed straight into support sessions holding cross-tenant production tokens. Patching the ticket bug without checking nearby OAuth flows let attackers right back in 24 hours later.
+2. Post-containment vendor friction (GV.SC / RC.RP): Three separate recovery issues popped up on the vendor side. The July 14 ShareFile threat froze breach-file deliveries, schools that missed July 8 and July 22 security-contact deadlines dropped into later waves (which is why two named people beat a shared inbox), and shutting down Free-for-Teacher overnight without export windows triggered Vallera v. Instructure.
+3. Passphrase recovery backlogs and RPO data loss (PR.AA / RC.RP): UTSA's August recovery hit three operational bottlenecks. Self-service resets required pre-registered secondary contact info, sending unverified users to manual verification at the Tech Cafe while the reset portal backed up August 18. Moving to three-day last-name waves forced people who reset early to reset a second time, keeping extended support open through at least August 25. Rolling apps back to pre-weekend snapshots also permanently wiped Facilities Work Request Portal tickets from August 14 through noon August 19 and forced manual re-queuing of August 14-15 waitlists.
+4. Campus BYOD surface and phishing-resistant MFA (ID.AM / PR.AA): As local practitioners pointed out in KSAT coverage of the UTSA outage, universities cannot lock down tens of thousands of personal student devices the way companies lock down corporate laptops. With ShinyHunters clusters actively using help-desk vishing and ToogleBox alert wiping to bypass SMS and push MFA, strict BYOD network segmentation and FIDO2/WebAuthn passkeys are necessary compensating controls.
+5. Strong status updates vs. coupled infrastructure (RS.CO / RS.MI): UTSA handled public communications well during the outage, putting out daily and sometimes twice-daily updates on phone outages, reset backlogs, and semester calendar stability. On the infrastructure side, shutting down phones (Aug 17) alongside SSO, Outlook, library systems, registration, and billing (Aug 18) showed that without decoupled out-of-band comms and fallback move-in workflows, even a clean stop at the edge costs days of downtime.
+
+---
+
+## 6. Regulatory, Policy, and Contractual Compliance
+
+For a Texas public university, an incident hits several legal and policy layers at once: state cybersecurity mandates, UT System policy, federal education privacy rules, and private SaaS contracts. Those layers did not line up well during either 2026 event.
+
+The full requirement-by-requirement table is in [exhibits/compliance-matrix.md](../exhibits/compliance-matrix.md).
+
+### 6.1 Texas HB 150, Texas Cyber Command, and 1 TAC Ch. 202
+
+Texas overhauled state cybersecurity oversight right before these events. House Bill 150 created Texas Cyber Command as a standalone state agency headquartered in San Antonio, moving incident coordination duties out of the Texas Department of Information Resources (DIR). Texas Cyber Command went operational in March 2026 with launch support from UTSA.
+
+Under Texas Government Code Section 2054.603 and 1 TAC Chapter 202, Texas state agencies and public universities have 48 hours from discovery to report suspected or confirmed security incidents to the state. That clock starts on unauthorized network activity or major disruptions even before anyone knows whether data left the building.
+
+That 48-hour rule explains the August 19 messaging clash around UTSA. News4 San Antonio reported on August 19 that Texas Cyber Command confirmed a "breach" at UTSA, while UTSA said its defenses stopped the activity at the network edge with no evidence of accessed or stolen data. Those statements were talking about two different legal thresholds. Under 1 TAC Ch. 202 and HB 150, an edge intrusion that forces emergency containment is a reportable operational incident. Under Texas Business and Commerce Code Chapter 521, a statutory "data breach" means confirmed unauthorized acquisition of sensitive personal information (SPI) requiring individual notices and a Texas Attorney General filing. Calling a blocked intrusion a "breach" in press comments mixes the two up. Backing up UTSA's no-exfiltration position, no UTSA breach notice appeared on the Texas Attorney General portal through October 12, 2026.
+
+For the May Canvas compromise, 1 TAC Ch. 202 created a timing pinch. Texas schools faced a 48-hour state reporting clock after Instructure's May 1 disclosure while Instructure still had not identified root cause or told individual schools what was taken. Schools had to file initial state notices with almost no technical detail.
+
+### 6.2 TX-RAMP, Texas Chapter 521, and UTS 165
+
+Texas requires public agencies and universities to use TX-RAMP-certified cloud vendors for confidential state data. Instructure had cloud compliance credentials, but TX-RAMP is a point-in-time audit. It did not catch runtime XSS flaws or the architectural gap letting an unverified Free-for-Teacher signup reach privileged multi-tenant support tokens. TX-RAMP clears a vendor for procurement, not runtime safety.
+
+Texas Business and Commerce Code Chapter 521 requires notifying affected individuals as quickly as possible and filing with the Texas Attorney General within 60 days once an organization confirms unauthorized acquisition of SPI (SSNs, driver's licenses, financial accounts, or health data). In Canvas, Instructure and CrowdStrike reported that structured fields like passwords, DOBs, government IDs, and payment data were untouched. The problem was Canvas inbox messages. Because students and faculty routinely write health notes, disability accommodations, and personal details in LMS messages, schools could not close their Chapter 521 reviews in May. Until Instructure finished its message-by-message review on September 29, five months after initial access, legal teams could not confirm whether statutory SPI sat inside those exposed threads.
+
+At the system level, UT System Policy UTS 165 governs UTSA's Information Security Officer (ISO) authority, data classification, third-party vendor vetting, escalation to UT System administration, and disaster recovery. UTSA's rapid August decision to pull SSO and core campus portals offline fits UTS 165's mandate to contain threats to confidential systems. The recovery snags (unverified passphrase recovery contacts, double resets, and permanent loss of August 14-19 Facilities work tickets) show where UTS 165 continuity testing needs tighter pre-incident checks.
+
+### 6.3 FERPA and Federal Oversight
+
+FERPA (20 U.S.C. Section 1232g) protects student education records, including student IDs, enrollments, course schedules, and academic messages. Cloud vendors like Instructure process those records under FERPA's "school official" exception, which requires the vendor to stay under the school's direct control for data use and retention. Finding dormant Spring 2024 pilot data from a California school district still sitting inside Canvas in 2026 shows how rarely schools audit vendor deletion after a pilot ends.
+
+FERPA also has no federal breach-notification deadline and no private right of action for students. Schools have to document unauthorized disclosures and follow reasonable security practices, while actual notification clocks come from state statutes like Texas Chapter 521 and vendor contracts. Both EDUCAUSE (in its May 11, 2026 sector brief) and Reed Smith (in its May 14, 2026 legal advisory) warned institutions not to sit back and wait on Instructure; schools still had to log FERPA reviews, track state clocks, and document their own oversight.
+
+Federal oversight picked up fast after Instructure's May 11 ransom announcement. The House Committee on Homeland Security (May 11) and Senate HELP Committee (May 12) opened inquiries into the scope and transparency of the breach. On May 12, the U.S. Department of Education's Federal Student Aid (FSA) office issued an alert and opened an inquiry questioning Instructure's extortion agreement, citing FBI opposition to paying ransoms. Because Title IV schools also answer to FSA on Gramm-Leach-Bliley Act (GLBA) Safeguards expectations, a vendor making a unilateral ransom deal puts schools in an awkward spot with their federal regulator.
+
+### 6.4 Civil Litigation and Criminal Enforcement
+
+The Canvas breach triggered both multi-track civil suits and federal criminal charges in 2026.
+
+Plaintiffs consolidated federal class actions in Utah under In re Instructure Data Breach Litigation (D. Utah, Case No. 2:26-cv-00374), split across three tracks covering students, institutional stakeholders, and platform users. Instructure filed motions to dismiss on November 23, 2026. Even when universities are not the main defendants, discovery in consolidated breach suits regularly pulls customer schools into subpoenas and record-preservation holds.
+
+Separately, educators filed Vallera v. Instructure on July 12, 2026. After Wave 2, Instructure shut down Free-for-Teacher abruptly to kill the unverified signup vector, locking out teachers who had built course materials on the free tier without structured export windows. Emergency fixes made without data-portability off-ramps can create their own breach-of-duty lawsuits.
+
+On the criminal side, The Record reported on December 21, 2026, that the U.S. unsealed a federal indictment against two alleged ShinyHunters members. Indictments help long-term deterrence and validate working with the FBI and CISA, but criminal cases take years and do not take any pressure off a school's immediate legal notices or civil discovery.
+
+### 6.5 Cyber Insurance, Privilege, and Breach Costs
+
+Statutes and court dockets are only part of the legal exposure. Three practical money-and-privilege details usually decide how expensive an incident gets.
+
+First, cyber insurance notice windows are strict. A vendor breach like Canvas touches third-party dependent business interruption and breach-response sublimits, while UTSA's August shutdown touches first-party incident response, forensics, and precautionary outage coverage. Most policies require notifying the carrier as soon as a security incident or "circumstance" is detected. Waiting until data theft is proven can give an insurer grounds to push back on early forensic or containment costs.
+
+Second, attorney-client privilege has to be set up on Day 1. General Counsel typically retains outside breach counsel immediately and has that firm hire the forensic vendor directly so draft investigation reports stay under privilege and work-product protection. Unprivileged internal emails, chat threads, and raw draft reports can end up in discovery if class actions or regulatory inquiries follow, including internal debates over whether exposed Canvas inbox threads trigger Texas Chapter 521.
+
+Third, vendor breach costs were not shared evenly across the 8,000+ Canvas schools. Instructure's May 11 agreement covered data return and deletion assurances, not uniform financial reimbursement. Large systems with leverage negotiated separate remedies, like the 24-month credit monitoring deal reported for NYC Public Schools. Smaller schools and districts had to absorb their own legal review, notification, call-center, and monitoring expenses unless their master service agreements had clear breach-cost indemnification carved out from liability caps.
+
+### 6.6 Compliance Overview
+
+| Authority / Area | 2026 Trigger | Main Friction Point |
+| :--- | :--- | :--- |
+| Texas HB 150 / Texas Cyber Command | State coordination authority (operational Mar 2026) | Aug 19 media/agency "breach" wording clashed with UTSA's no-exfiltration statements. |
+| 1 TAC Ch. 202 & Tex. Gov. Code 2054.603 | 48-hour state reporting clock for security incidents | Canvas vendor delays forced preliminary Texas filings before root cause or scope was known. |
+| TX-RAMP | Cloud security authorization for Texas public entities | Point-in-time audit missed multi-tenant Free-for-Teacher XSS and OAuth token abuse. |
+| Texas Bus. & Com. Code Ch. 521 | 60-day individual and Texas AG notice for SPI theft | Unstructured Canvas messages stalled SPI verification until Sept 29; no UTSA AG listing through Oct 12. |
+| UT System Policy UTS 165 | UT System ISO governance, vendor review, and recovery | Backed UTSA's fast August containment, but exposed pre-incident recovery-contact and RPO gaps. |
+| FERPA & Dept. of Ed (FSA) | Education record controls; May 12 FSA anti-ransom inquiry | No federal FERPA breach deadline; FSA scrutiny of Instructure's ransom deal cited FBI opposition. |
+| Litigation & DOJ Indictment | In re Instructure (Nov 23 MTD), Vallera (July 12), DOJ (Dec 21) | Abrupt Free-for-Teacher shutdown created educator liability; criminal charges do not reduce civil costs. |
+| Cyber Insurance & Contracts | Carrier notice triggers, privilege, cost shifting | Uneven credit monitoring (e.g., 24-month NYC Public Schools deal) left smaller schools eating costs. |
